@@ -1,0 +1,400 @@
+@charset "utf-8";
+
+html{
+  scroll-behavior: smooth;
+}
+
+img{
+  max-width: 100%;
+}
+
+/* 全体のフォント設定 */
+body {
+    font-family: 'Zen Maru Gothic', sans-serif ;
+    font-size: 18px;
+    letter-spacing: 0.1em;
+}
+
+/* font1 */
+.font1{
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* font2 */
+.font2{
+font-family: 'Josefin Sans', sans-serif;
+}
+
+/* header */
+header{
+text-align: center;
+background-color: #f9f5eb;
+padding: 50px 30px 100px;
+}
+
+header img{
+margin:20px auto 20px;
+}
+
+header h1{
+  font-size: 20px;
+  margin-top: 30px;
+}
+
+/* ハンバーガーここから */
+.gMenu {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+}
+
+/* メニューアイコンを画面右上に固定しています */
+.gMenu .menu-icon {
+  cursor: pointer;
+  position: absolute;
+  right: 10px;
+  top: 12px;
+  margin: 25px 30px 30px 80px;
+  height: 12px;
+}
+
+/* メニューアイコン（三本線）の真ん中の線です */
+.gMenu .menu-icon .navicon {
+  background: #494949;
+  /* 色 */
+  display: block;
+  height: 2px;
+  /* 太さ */
+  width: 30px;
+  /* 長さ */
+
+  position: relative;
+  transition: background .4s ease-out;
+  /* 形が変わる時のアニメーション */
+}
+
+/* メニューアイコン（三本線）の上と下の線を疑似要素で追加 */
+.gMenu .menu-icon .navicon::before,
+.gMenu .menu-icon .navicon::after {
+  background: #494949;
+  /* 色は自由に変更可能です */
+  content: '';
+  display: block;
+  height: 100%;
+  position: absolute;
+  transition: all .4s ease-out;
+  /* 形が変わる時のアニメーション */
+  width: 100%;
+}
+
+.gMenu .menu-icon .navicon::before {
+  top: 10px;
+}
+
+/* 位置を上にずらしています */
+
+.gMenu .menu-icon .navicon::after {
+  top: -10px;
+}
+
+/* 位置を下にずらしています */
+
+/* 表示されるメニューです */
+.gMenu .menu {
+  background-color: rgba(147, 191, 207, 0.9);
+  overflow: auto;
+  max-height: 0;
+  /* ★最初は高さを0にして非表示状態に */
+  transition: max-height .6s;
+  /* 表示されるときのアニメーション */
+  text-align: center;
+  font-size: 30px;
+}
+
+/* メニュー部分のデザインです */
+.gMenu .menu li:first-of-type {
+  padding-top: 25px;
+  padding-top: 50px;
+}
+
+.gMenu .menu li:last-of-type{
+  padding-bottom: 50px;
+}
+
+.gMenu .menu li a {
+  display: block;
+  padding: 24px 20px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.gMenu .menu li a:hover {
+  color: #fff;
+}
+
+/* チェックボックスは常に非表示です */
+.gMenu .menu-btn {
+  display: none;
+}
+
+/* ▼▼▼以下はチェックボックスがONの時の状態です▼▼▼ */
+.gMenu .menu-btn:checked~.menu {
+  max-height: 600px;
+  /* ★チェックボックスがオンの時高さを338pxにして表示させます */
+  transition: max-height .6s;
+}
+
+/* メニューボタンの中央の線を非表示に */
+.gMenu .menu-btn:checked~.menu-icon .navicon {
+  background: transparent;
+}
+
+/* メニューボタンの上下の線を45度傾けて✕印を作ります */
+.gMenu .menu-btn:checked~.menu-icon .navicon::before {
+  transform: rotate(-45deg);
+  top: 0;
+}
+
+.gMenu .menu-btn:checked~.menu-icon .navicon::after {
+  transform: rotate(45deg);
+  top: 0;
+}
+
+/* ここまでハンバーガーメニューのCSSです　*/
+
+/* mainここから */
+
+/* h2見出し */
+h2{
+  text-align: center;
+  font-size: 30px;
+  margin: 80px 0px 20px;
+  font-family: 'Josefin Sans', sans-serif;
+  /* font-weight: bold; */
+}
+
+/* about */
+
+#Aboutme p {
+  margin: 10px auto 30px;
+  width:300px;
+}
+
+#Aboutme dl{
+margin: 10px 20px;
+}
+
+#Aboutme dl dt{
+  font-family: 'Josefin Sans', sans-serif;
+  margin: 10px 0;
+  font-size: 20px;
+  border-bottom: 2px solid #fff;
+}
+
+#Aboutme dl dt span{
+color: #AEBDCA;
+}
+
+#Aboutme dl dd{
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+/* work */
+
+.wFlex {
+  display: flex;
+  justify-content: space-evenly;
+  margin: 50px;
+}
+
+#works img{
+  width: 250px;
+  padding: 0 5px;
+
+}
+
+/* skill */
+
+.sFlex {
+  background-color: #f9f5eb;
+margin: auto;
+font-size: 30px;
+display: flex;
+justify-content: space-between;
+width:350px;
+}
+
+#skills1,#skills2{
+  font-size: 15px;
+  margin: 30px;
+}
+
+#skill3{
+  padding-top: 20px;
+  text-align: center;
+  font-family: 'Zen Maru Gothic', sans-serif ;
+  font-size: 10px;
+}
+
+/* contact */
+
+#con{
+  text-align: center;
+  font-size: 13px;
+
+}
+
+form{
+  font-family:'Josefin Sans', sans-serif;
+  width: 300px;
+  margin: 50px auto;
+}
+
+
+/* form中身 */
+
+input[type="text"],
+input[type="email"],
+textarea{
+  border: 1px solid #494949;
+  background-color: #fff;
+  width:100%;
+  margin-top: 10px;
+  padding:5px 10px;
+}
+
+input[type="radio"]{
+  width: 16px;
+  height: 16px;
+  vertical-align: baseline;
+  margin: 0 15px;
+}
+
+textarea{
+  height: 150px;
+  margin-bottom: 30px;
+  resize: none;
+}
+
+form > p{
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+/* 送信ボタン */
+
+.send{
+  text-align: center;
+}
+
+input[type="submit"]{
+  background-color: #93BFCF;
+  color: #ffffff;
+padding:15px 70px;
+transition: all 1s ease-in-out;
+}
+
+input[type="submit"]:hover{
+  background-color: #AEBDCA;
+  color: #494949;
+}
+
+/* footer */
+
+footer {
+  background-color: #f9f5eb;
+  text-align: center;
+  font-size: 10pt;
+  padding: 20px 20px;
+  margin-top: 100px;
+}
+
+/* レスポンシブ */
+
+@media screen and (min-width:600px){
+
+  main{
+    width: 100%;
+  } 
+  
+  /* header */
+  header h1{
+    font-size: 40px;
+  }
+
+/* h2見出し */
+h2{
+  text-align: center;
+  font-size: 50px;
+  margin: 150px 0px 70px;
+}
+
+/* about */
+
+  
+  #Aboutme{
+      display: flex;
+      justify-content: center;
+      background-image: url(../image/aboutback.gif);
+      background-position: center;
+      background-repeat: no-repeat;
+  }
+  
+  #Aboutme p {
+      width:400px;
+      margin: 30px 30px 100px;
+  }
+
+  #Aboutme dl{
+  padding: 60px 30px 0;
+  }
+  
+  #Aboutme dl dt{
+      margin: 10px 0;
+      font-size: 22px;
+      border-bottom: 2px solid #fff;
+      width: 180px;
+  }
+
+  /* work */
+
+  #works ul li :hover{
+    -webkit-transform: scale(1.1);
+    transform: scale(1.1);
+  }
+
+  /* skill */
+
+  /* skillの背景 */
+.sFlex {
+  width: 600px;
+  background-color: #f9f5eb;
+margin: auto;
+display: flex;
+justify-content: space-between;
+}
+
+.sFlex ul li{
+  font-size: 35px;
+}
+
+#skill3{
+  font-size: 16px;
+}
+
+/* contact */
+#con{
+font-size: 16px;
+}
+
+form{
+  font-family:'Josefin Sans', sans-serif;
+  width: 600px;
+  margin: 50px auto;
+}
+
+}
